@@ -5,7 +5,7 @@ Lancer : python -m unittest discover -s code/tests -t code -v
 """
 import unittest
 
-from process import EXEMPLE
+from process import EXEMPLE, Process
 from scheduler.fcfs import fcfs
 from scheduler.sjf import sjf
 from scheduler.priority import priority
@@ -40,13 +40,13 @@ class TestOrdonnanceurs(unittest.TestCase):
 
     # Nouveau test1 vérifier FCFS avec un seul processus
     def test_fcfs_un_seul_processus(self):
-        processus = [{"pid": "P1", "arrivee": 0, "duree": 5}]
+        processus = [Process("P1", 0, 5)]
         attendu = [("P1", 0, 5)]
         self.assertEqual(fcfs(processus), attendu)
 
     # Nouveau test2 vérifier Round Robin avec un quantum de 1
     def test_rr_quantum_un(self):
-        processus = [{"pid": "P1", "arrivee": 0, "duree": 2}]
+        processus = [Process("P1", 0, 2)]
         attendu = [("P1", 0, 1), ("P1", 1, 2)]
         self.assertEqual(rr(processus, 1), attendu)
 

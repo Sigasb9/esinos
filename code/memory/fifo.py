@@ -3,6 +3,8 @@ Remplacement de page FIFO : on retire la page chargée depuis le plus longtemps.
 Sert aussi à montrer l'anomalie de Belady.
 """
 
+from collections import deque
+
 
 def fifo(refs, n_cadres):
     """Simule FIFO. Renvoie {"faults": int, "steps": [{"page", "frames", "fault"}]}."""

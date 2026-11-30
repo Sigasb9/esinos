@@ -3,8 +3,8 @@ Pagination : traduction d'une adresse logique en adresse physique.
 La table des pages associe un numéro de page à un numéro de cadre.
 """
 
-# Définir la taille d'une page à 256 octets
-PAGE_SIZE = 256
+# Définir la taille d'une page à 512 octets
+PAGE_SIZE = 512
 
 
 class PageFault(Exception):
@@ -20,10 +20,10 @@ class PageFault(Exception):
 
 def translate(adresse, table):
     # Calculer le numéro de page à partir de l'adresse logique
-    page = adresse // 256
+    page = adresse // PAGE_SIZE
 
     # Calculer le déplacement à l'intérieur de la page
-    decalage = adresse % 256
+    decalage = adresse % PAGE_SIZE
 
     # Chercher le cadre correspondant à la page dans la table
     cadre = table.get(page)
@@ -34,4 +34,4 @@ def translate(adresse, table):
         raise PageFault(page)
 
     # Calculer et retourner l'adresse physique
-    return cadre * 256 + decalage
+    return cadre * PAGE_SIZE + decalage
