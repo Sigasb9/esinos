@@ -70,16 +70,8 @@ python -m unittest discover -s code/tests -t code -v
 
 Les tests vérifient le bon fonctionnement des algorithmes et des fonctionnalités du projet.
 
-## 7. Répartition du travail
 
-**Yassine :**
-- Implémentation de FIFO.
-- Pagination et diagramme de Gantt : commentaires et tests.
-- Ajout de tests dans `test_memory.py` et `test_scheduler.py`.
-- Rédaction du README.
-- Participation à la vidéo de démonstration.
-
-## 8. Conclusion
+## 7. Conclusion
 
 Ce projet permet de mieux comprendre les mécanismes des systèmes d'exploitation grâce à des simulations en Python. Il permet également de développer des compétences en programmation et en travail collaboratif avec Git et GitHub.
 
