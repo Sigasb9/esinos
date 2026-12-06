@@ -1,5 +1,5 @@
 """
-Point d'entrée d'esinos : menu console qui relie ordonnanceur, mémoire et fichiers.
+Point d'entrée d'esinos : menu console qui relie ordonnanceur et mémoire.
 Lancer depuis la racine : python code/main.py
 """
 from process import Process, EXEMPLE
@@ -13,7 +13,6 @@ from memory.fifo import fifo
 from memory.lru import lru
 from memory.optimal import optimal
 from memory import paging, tlb
-from filesystem.minifs import MiniFS
 
 
 def lire_entier(message, mini=None, maxi=None):
@@ -121,38 +120,16 @@ def menu_memoire():
         print("  Pas encore implémenté (TODO de l'équipe).")
 
 
-def menu_fichiers(fs):
-    """Mini système de fichiers (bonus)."""
-    print("1 Créer  2 Lire  3 Supprimer  4 Afficher")
-    choix = lire_entier("Choix : ", 1, 4)
-    try:
-        if choix == 1:
-            fs.creer(input("Nom : ").strip(), input("Contenu : "))
-        elif choix == 2:
-            print(f"  {fs.lire(input('Nom : ').strip())}")
-        elif choix == 3:
-            fs.supprimer(input("Nom : ").strip())
-        else:
-            fs.afficher()
-    except NotImplementedError:
-        print("  Pas encore implémenté (TODO de l'équipe).")
-    except Exception as e:
-        print(f"  Erreur : {e}")
-
-
 def main():
     """Boucle principale du menu."""
-    fs = MiniFS()
     while True:
         print("\n=== esinos ===")
-        print("1 Ordonnanceur  2 Mémoire  3 Fichiers (bonus)  4 Quitter")
-        choix = lire_entier("Choix : ", 1, 4)
+        print("1 Ordonnanceur  2 Mémoire  3 Quitter")
+        choix = lire_entier("Choix : ", 1, 3)
         if choix == 1:
             menu_ordonnanceur()
         elif choix == 2:
             menu_memoire()
-        elif choix == 3:
-            menu_fichiers(fs)
         else:
             print("Au revoir.")
             break
